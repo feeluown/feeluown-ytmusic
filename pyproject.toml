@@ -12,7 +12,7 @@ dependencies = [
   "ytmusicapi",
   "pydantic>=2.0,<3.0",
   "cachetools",
-  "yt-dlp",
+  "yt-dlp[default]",
 ]
 
 [project.urls]
