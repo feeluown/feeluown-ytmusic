@@ -99,6 +99,10 @@ class YtmusicProvider(AbstractProvider, ProviderV2):
         return {
             # The following option may be only valid for select_audio API.
             "format": "m4a/bestaudio/best",
+            # Use the simplified TV client for audio. With the default client
+            # YouTube returns media URLs that answer HTTP 403 for a big part of
+            # the catalog (mpv reports this as MPV_ERROR_NETWORK_FAILURE).
+            "extractor_args": {"youtube": {"player_client": ["tv_simply"]}},
             **self._default_ytdl_opts,
         }
 
